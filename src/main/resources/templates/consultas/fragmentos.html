@@ -63,12 +63,39 @@
             </div>
         </section>
 
-        <section th:fragment='consultas' class='row row-cols-4 p-2'>
-            <div th:replace="~{consultas/fragmentos :: formConsulta('primary',#{consultas.derivadas},'/consultas/consultaDerivada')}"/>
-            <div th:replace="~{consultas/fragmentos :: formConsulta('warning',#{consultas.jpql},'/consultas/consultaJPQL')}"/>
-            <div th:replace="~{consultas/fragmentos :: formConsulta('success',#{consultas.sql},'/consultas/consultaSQL')}"/>
-            <div class='card'><p>Acá va su Práctica #2</p></div>
-        </section>
+        <section th:fragment='consultas' class='row p-2'>
+        <div class="col-md-6 mb-3">
+            <form method="post" th:action='@{/consultas/productoAvanzadoJPQL}' class='was-validated card p-2'>
+                <div class="card-header text-center text-white bg-primary"><h5>Consulta Producto Avanzada</h5></div>
+                <div class="card-body row">
+                    <div class='col-md-6 mb-2'><label>Precio Mín</label><input type="number" name='precioMin' class='form-control' required/></div>
+                    <div class='col-md-6 mb-2'><label>Precio Máx</label><input type="number" name='precioMax' class='form-control' required/></div>
+                    <div class='col-md-6 mb-2'><label>Existencias Mín</label><input type="number" name='existenciasMin' class='form-control' required/></div>
+                    <div class='col-md-6 mb-2'><label>Texto Categoría</label><input type="text" name='descripcionCategoria' class='form-control' required/></div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button type="submit" formaction="/consultas/productoAvanzadoDerivada" class="btn btn-info btn-sm">Derivada</button>
+                    <button type="submit" formaction="/consultas/productoAvanzadoJPQL" class="btn btn-warning btn-sm">JPQL</button>
+                    <button type="submit" formaction="/consultas/productoAvanzadoSQL" class="btn btn-success btn-sm">SQL Nativo</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <form method="post" th:action='@{/consultas/categoriaAvanzadaJPQL}' class='was-validated card p-2'>
+                <div class="card-header text-center text-white bg-secondary"><h5>Consulta Categoría Avanzada</h5></div>
+                <div class="card-body">
+                    <div class='mb-2'><label>Texto Descripción</label><input type="text" name='textoDescripcion' class='form-control' required/></div>
+                    <div class='mb-2'><label>Cant. Mínima Productos</label><input type="number" name='cantidadMinProductos' class='form-control' required/></div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button type="submit" formaction="/consultas/categoriaAvanzadaDerivada" class="btn btn-info btn-sm">Derivada</button>
+                    <button type="submit" formaction="/consultas/categoriaAvanzadaJPQL" class="btn btn-warning btn-sm">JPQL</button>
+                    <button type="submit" formaction="/consultas/categoriaAvanzadaSQL" class="btn btn-success btn-sm">SQL Nativo</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
         <div th:fragment='formConsulta(colorForm, textoForm, urlForm)'>
             <form method="post" th:action='@{${urlForm}}' class='was-validated'>

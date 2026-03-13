@@ -1,6 +1,7 @@
 package com.tienda.service;
 
 import com.tienda.domain.Categoria;
+import com.tienda.domain.Producto;
 import com.tienda.repository.CategoriaRepository;
 import java.io.IOException;
 import java.util.List;
@@ -60,4 +61,26 @@ public class CategoriaService {
             throw new IllegalStateException("No se puede eliminar la categoria. Tiene datos asociados.", e);
         }
     }
+
+    @Transactional(readOnly = true)
+    public List<Categoria> consultaAvanzadaCategoriaDerivada(String textoDescripcion, Long cantidadMinProductos) {
+        List<Categoria> categorias = categoriaRepository.findByActivoTrueAndDescripcionContainingIgnoreCase(textoDescripcion);
+        return categorias.stream()
+                .filter(c -> c.getProductos().stream().filter(Producto::isActivo).count() >= cantidadMinProductos)
+                .sorted((c1, c2) -> Long.compare(
+                        c2.getProductos().stream().filter(Producto::isActivo).count(), 
+                        c1.getProductos().stream().filter(Producto::isActivo).count()))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Categoria> consultaAvanzadaCategoriaJPQL(String textoDescripcion, Long cantidadMinProductos) {
+        return categoriaRepository.consultaAvanzadaCategoriaJPQL(textoDescripcion, cantidadMinProductos);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Categoria> consultaAvanzadaCategoriaSQL(String textoDescripcion, Long cantidadMinProductos) {
+        return categoriaRepository.consultaAvanzadaCategoriaSQL(textoDescripcion, cantidadMinProductos);
+    }
+
 }

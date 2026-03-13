@@ -21,4 +21,17 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query(nativeQuery = true,
             value = "SELECT * FROM producto p WHERE p.precio BETWEEN :precioInf AND :precioSup ORDER BY p.precio ASC")
     public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup);
+
+    // 1. Método Derivado
+    public List<Producto> findByActivoTrueAndPrecioBetweenAndExistenciasGreaterThanEqualAndCategoriaActivoTrueAndCategoriaDescripcionContainingIgnoreCaseOrderByPrecioAsc(
+        BigDecimal precioMin, BigDecimal precioMax, Integer existenciasMin, String descripcionCategoria);
+
+    // 2. Consulta JPQL
+    @Query("SELECT p FROM Producto p JOIN p.categoria c WHERE p.activo = true AND p.precio BETWEEN :precioMin AND :precioMax AND p.existencias >= :existenciasMin AND c.activo = true AND LOWER(c.descripcion) LIKE LOWER(CONCAT('%', :descripcionCategoria, '%')) ORDER BY p.precio ASC")
+    public List<Producto> consultaAvanzadaProductoJPQL(BigDecimal precioMin, BigDecimal precioMax, Integer existenciasMin, String descripcionCategoria);
+
+    // 3. Consulta SQL Nativa
+    @Query(nativeQuery = true, 
+        value = "SELECT p.* FROM producto p INNER JOIN categoria c ON p.id_categoria = c.id_categoria WHERE p.activo = true AND p.precio BETWEEN :precioMin AND :precioMax AND p.existencias >= :existenciasMin AND c.activo = true AND LOWER(c.descripcion) LIKE LOWER(CONCAT('%', :descripcionCategoria, '%')) ORDER BY p.precio ASC")
+    public List<Producto> consultaAvanzadaProductoSQL(BigDecimal precioMin, BigDecimal precioMax, Integer existenciasMin, String descripcionCategoria);
 }

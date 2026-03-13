@@ -2,6 +2,8 @@ package com.tienda.service;
 
 import com.tienda.domain.Producto;
 import com.tienda.repository.ProductoRepository;
+import com.tienda.service.FirebaseStorageService;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
@@ -80,6 +82,21 @@ public class ProductoService {
     @Transactional(readOnly = true)
     public List<Producto> consultaSQL(BigDecimal precioInf, BigDecimal precioSup) {
         return productoRepository.consultaSQL(precioInf, precioSup);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaAvanzadaProductoDerivada(BigDecimal precioMin, BigDecimal precioMax, Integer existenciasMin, String descripcionCategoria) {
+        return productoRepository.findByActivoTrueAndPrecioBetweenAndExistenciasGreaterThanEqualAndCategoriaActivoTrueAndCategoriaDescripcionContainingIgnoreCaseOrderByPrecioAsc(precioMin, precioMax, existenciasMin, descripcionCategoria);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaAvanzadaProductoJPQL(BigDecimal precioMin, BigDecimal precioMax, Integer existenciasMin, String descripcionCategoria) {
+        return productoRepository.consultaAvanzadaProductoJPQL(precioMin, precioMax, existenciasMin, descripcionCategoria);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> consultaAvanzadaProductoSQL(BigDecimal precioMin, BigDecimal precioMax, Integer existenciasMin, String descripcionCategoria) {
+        return productoRepository.consultaAvanzadaProductoSQL(precioMin, precioMax, existenciasMin, descripcionCategoria);
     }
 
 }
