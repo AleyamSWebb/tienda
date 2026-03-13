@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{fragmentos :: head}">
+        <title>TechShop</title>
+    </head>
+    <body>
+        <header th:replace="~{fragmentos :: header}"/>
+        <h3>[[#{categoria.totalCategorias}]]</h3>
+
+        <section th:replace="~{producto/fragmentos :: agregar}"/>
+        <section th:replace="~{producto/fragmentos :: listado}"/>
+        <section th:replace="~{producto/fragmentos :: confirmarEliminar}"/>
+        <section th:replace="~{fragmentos :: mostrarToast}"/>
+
+        <footer th:replace="~{fragmentos :: footer}"/>
+
+    </body>
+</html>

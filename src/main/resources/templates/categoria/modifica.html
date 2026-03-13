@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos :: head}">
+        <title>TechShop</title>
+    </head>
+    <body>
+        <header th:replace="~{fragmentos :: header}"></header>
+
+        <section th:replace="~{categoria/fragmentos :: editar}"></section>
+        
+        <section th:replace="~{fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{fragmentos :: footer}"></footer>
+    </body>
+</html>
