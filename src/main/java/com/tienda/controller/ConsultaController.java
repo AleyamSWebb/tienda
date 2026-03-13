@@ -1,5 +1,6 @@
 package com.tienda.controller;
 
+import com.tienda.service.CategoriaService;
 import com.tienda.service.ProductoService;
 import java.math.BigDecimal;
 import org.springframework.stereotype.Controller;
@@ -14,9 +15,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class ConsultaController {
 
     private final ProductoService productoService;
+    private final CategoriaService categoriaService;
 
-    public ConsultaController(ProductoService productoService) {
+    public ConsultaController(ProductoService productoService, CategoriaService categoriaService) {
         this.productoService = productoService;
+        this.categoriaService = categoriaService;
     }
 
     @GetMapping("listado")
@@ -57,5 +60,47 @@ public class ConsultaController {
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
         return "consultas/listado";
+    }
+
+        @PostMapping("productoAvanzadoDerivada")
+    public String productoAvanzadoDerivada(@RequestParam BigDecimal precioMin, @RequestParam BigDecimal precioMax, @RequestParam Integer existenciasMin, @RequestParam String descripcionCategoria, Model model) {
+        var productos = productoService.consultaAvanzadaProductoDerivada(precioMin, precioMax, existenciasMin, descripcionCategoria);
+        model.addAttribute("productos", productos);
+        return "consultas/listado";
+    }
+
+    @PostMapping("productoAvanzadoJPQL")
+    public String productoAvanzadoJPQL(@RequestParam BigDecimal precioMin, @RequestParam BigDecimal precioMax, @RequestParam Integer existenciasMin, @RequestParam String descripcionCategoria, Model model) {
+        var productos = productoService.consultaAvanzadaProductoJPQL(precioMin, precioMax, existenciasMin, descripcionCategoria);
+        model.addAttribute("productos", productos);
+        return "consultas/listado";
+    }
+
+    @PostMapping("productoAvanzadoSQL")
+    public String productoAvanzadoSQL(@RequestParam BigDecimal precioMin, @RequestParam BigDecimal precioMax, @RequestParam Integer existenciasMin, @RequestParam String descripcionCategoria, Model model) {
+        var productos = productoService.consultaAvanzadaProductoSQL(precioMin, precioMax, existenciasMin, descripcionCategoria);
+        model.addAttribute("productos", productos);
+        return "consultas/listado";
+    }
+
+    @PostMapping("categoriaAvanzadaDerivada")
+    public String categoriaAvanzadaDerivada(@RequestParam String textoDescripcion, @RequestParam Long cantidadMinProductos, Model model) {
+        var categorias = categoriaService.consultaAvanzadaCategoriaDerivada(textoDescripcion, cantidadMinProductos);
+        model.addAttribute("categorias", categorias); 
+        return "categoria/listado"; 
+    }
+
+    @PostMapping("categoriaAvanzadaJPQL")
+    public String categoriaAvanzadaJPQL(@RequestParam String textoDescripcion, @RequestParam Long cantidadMinProductos, Model model) {
+        var categorias = categoriaService.consultaAvanzadaCategoriaJPQL(textoDescripcion, cantidadMinProductos);
+        model.addAttribute("categorias", categorias);
+        return "categoria/listado";
+    }
+
+    @PostMapping("categoriaAvanzadaSQL")
+    public String categoriaAvanzadaSQL(@RequestParam String textoDescripcion, @RequestParam Long cantidadMinProductos, Model model) {
+        var categorias = categoriaService.consultaAvanzadaCategoriaSQL(textoDescripcion, cantidadMinProductos);
+        model.addAttribute("categorias", categorias);
+        return "categoria/listado";
     }
 }
